@@ -1,0 +1,47 @@
+﻿@model List<Product>
+
+@{
+    ViewData["Title"] = "Home Page";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+}
+
+<div class="text-center">
+    <h1 class="display-4">Products</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<form method="get" asp-action="Index">
+    <input name="search" placeholder="Search products" />
+    <button type="submit">Search</button>
+</form>
+
+<div class="text-center my-3">
+    <a asp-action="Index">All</a>
+    @foreach (var cat in categories)
+    {
+        <span> | </span>
+        <a asp-action="Index" asp-route-category="@cat">@cat</a>
+    }
+</div>
+
+<div class="text-center">
+    <h1 class="display-4">Products</h1>
+
+    @foreach (var product in Model)
+    {
+        <div>
+            <h3>@product.Name</h3>
+            <p>Price: @product.Price</p>
+            <p>
+                Category:
+                <a asp-controller="Home" asp-action="Index" asp-route-category="@product.Category">
+                    @product.Category
+                </a>
+            </p>
+            <a asp-controller="Home" asp-action="Details" asp-route-id="@product.Id">
+                @product.Name
+            </a>
+            <hr />
+        </div>
+    }
+</div>
